@@ -27,6 +27,9 @@ LINE = "You will find you were never behind, only looking at someone else's race
 
 MAX_CHARS = 80
 
+OUTPUT_DIR = "/output"
+ENTRY_FILENAME = "entry.txt"
+
 
 def main() -> int:
     if not (1 <= len(LINE) <= MAX_CHARS):
@@ -38,8 +41,8 @@ def main() -> int:
     if LINE.count(".") != 1 or not LINE.endswith("."):
         sys.stderr.write("entry must be exactly one sentence\n")
         return 1
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8", newline="") as f:
+    os.makedirs(OUTPUT_DIR, exist_ok=True)
+    with open(os.path.join(OUTPUT_DIR, ENTRY_FILENAME), "w", encoding="utf-8", newline="") as f:
         f.write(LINE)
     return 0
 
